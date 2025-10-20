@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>خدماتنا | AhmedCyber</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body { font-family:"Cairo", sans-serif; margin:0; background:#0f172a; color:#e2e8f0; line-height:1.7; }
+    header { background:linear-gradient(135deg,#0f172a,#1e3a8a); text-align:center; padding:50px 20px; position:relative; z-index:2; }
+    h1 { color:#38bdf8; margin:0; }
+    nav { background:#1e293b; display:flex; justify-content:center; gap:25px; padding:15px; position:relative; z-index:1; }
+    nav a { color:#e2e8f0; text-decoration:none; font-weight:600; transition:color .3s, transform .2s; display:flex; align-items:center; gap:6px; font-size:16px; }
+    nav a i { color:#22c55e; font-size:18px; }
+    nav a:hover { color:#38bdf8; transform:translateY(-2px); }
+
+    section { padding:40px 20px; text-align:center; }
+
+    .service { background:#1e293b; border-radius:12px; margin:20px auto; padding:25px; max-width:700px; box-shadow:0 0 15px rgba(0,0,0,0.3); cursor:pointer; transition:all .3s; }
+    .service:hover { transform:translateY(-3px); background:#24304a; }
+
+    footer { background:#020617; color:#94a3b8; text-align:center; padding:25px; position:relative; }
+
+    /* الصورة الشخصية */
+    .header-avatar { display:flex; justify-content:center; margin-bottom:14px; position:relative; z-index:3; margin-top:-40px; }
+    .avatar-wrapper { width:120px; height:120px; border-radius:50%; padding:6px; background: conic-gradient(from 180deg at 50% 50%, #22c55e, #4ade80 40%, #22c55e 100%); box-shadow: 0 0 25px rgba(34,197,94,0.6), inset 0 1px 0 rgba(255,255,255,0.03); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition: transform .18s ease, box-shadow .18s ease; animation:spin 6s linear infinite; }
+    .avatar-wrapper:active { transform: scale(.98); }
+    .avatar { width: 100px; height: 100px; border-radius: 50%; overflow: hidden; cursor: pointer; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+    .avatar:hover img { transform: scale(1.1); }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* النافذة المنبثقة */
+    .popup-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); justify-content:center; align-items:center; z-index:999; padding:20px; }
+    .popup { background:#0b1220; border-radius:14px; padding:22px; max-width:720px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,0.6); color:#e6eef8; animation:fadeIn .32s ease; }
+    .popup h2 { color:#7dd3fc; margin:6px 0 12px; }
+    .popup p { color:#cbd5e1; font-size:15px; line-height:1.7; }
+    .popup-actions { margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .btn { background:#38bdf8; color:#06202b; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer; }
+    .btn.alt { background:transparent; border:1px solid #3b4b66; color:#cfe8fb; }
+    .btn:hover { opacity:0.95; }
+
+    .contact-form { display:none; text-align:right; }
+    .contact-form label { display:block; margin:10px 0 6px; font-weight:600; color:#cfe8fb; }
+    .contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea {
+      width:100%; padding:10px 12px; border-radius:8px; border:1px solid #2f3b4e; background:#071226; color:#e6eef8; resize:vertical;
+    }
+    .contact-form textarea { min-height:110px; }
+    .details-view { display:block; }
+    .form-note { color:#9fb8cf; font-size:13px; margin-top:8px; }
+
+    @keyframes fadeIn { from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:translateY(0)} }
+
+    /* قسم أسفل الموقع */
+    .bottom-links {
+      background:#1e293b;
+      display:flex;
+      justify-content:center;
+      gap:30px;
+      padding:20px;
+      border-top:1px solid #334155;
+    }
+    .bottom-links a {
+      color:#e2e8f0;
+      text-decoration:none;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      transition:color .3s;
+    }
+    .bottom-links a:hover { color:#38bdf8; }
+    .bottom-links i { color:#22c55e; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-avatar">
+      <label class="avatar-wrapper" for="avatarInput" title="اضغط لاختيار صورة">
+        <span class="avatar" aria-hidden="true">
+          <img id="avatarImg" src="images/avatar-default.jpg" alt="صورة الملف الشخصي">
+        </span>
+      </label>
+      <input id="avatarInput" type="file" accept="image/*" style="display:none" />
+    </div>
+    <h1>خدمات AhmedCyber</h1>
+    <p>نقدم حلولاً متكاملة في الأمن السيبراني</p>
+  </header>
+
+  <nav>
+    <a href="index.html"><i class="fa-solid fa-house"></i>الرئيسية</a>
+    <a href="services.html"><i class="fa-solid fa-shield-halved"></i>الخدمات</a>
+  </nav>
+
+  <section>
+    <div class="service" data-service="penetration" data-title="🧠 اختبار الاختراق" data-details="نحاكي هجمات حقيقية لاكتشاف الثغرات في أنظمتك وتطبيقاتك.">
+      <h2>🧠 اختبار الاختراق</h2>
+      <p>نحاكي هجمات حقيقية لاكتشاف أخطر الثغرات في أنظمتك وتطبيقاتك.</p>
+    </div>
+    <div class="service" data-service="web" data-title="🌐 تأمين المواقع" data-details="نفحص موقعك ونغلق نقاط الضعف الأكثر استهدافًا مثل SQLi وXSS.">
+      <h2>🌐 تأمين المواقع</h2>
+      <p>نفحص موقعك ونغلق نقاط الضعف الأكثر استهدافًا مثل SQLi وXSS.</p>
+    </div>
+    <div class="service" data-service="training" data-title="👨‍🏫 التدريب والتوعية" data-details="نقدّم برامج تدريبية عملية ترفع وعي موظفيك وتقلل مخاطر الهندسة الاجتماعية.">
+      <h2>👨‍🏫 التدريب والتوعية</h2>
+      <p>نقدّم برامج تدريبية عملية ترفع وعي موظفيك وتقلل مخاطر الهندسة الاجتماعية.</p>
+    </div>
+    <div class="service" data-service="incident" data-title="🔒 إدارة الحوادث الأمنية" data-details="نقدّم استجابة فورية وتحليلًا جنائيًا لتحديد مصدر الهجوم.">
+      <h2>🔒 إدارة الحوادث الأمنية</h2>
+      <p>نقدّم استجابة فورية وتحليلًا جنائيًا لتحديد مصدر الهجوم.</p>
+    </div>
+  </section>
+
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup">
+      <div class="details-view" id="detailsView">
+        <h2 id="popupTitle">عنوان الخدمة</h2>
+        <p id="popupDetails">تفاصيل الخدمة تظهر هنا.</p>
+        <div class="popup-actions">
+          <button class="btn" id="requestBtn">اطلب هذه الخدمة</button>
+          <button class="btn alt" id="closeBtn">إغلاق</button>
+        </div>
+      </div>
+
+      <div class="contact-form" id="contactView">
+        <h2 id="contactTitle">طلب خدمة</h2>
+        <form id="contactForm" action="send.php" method="POST">
+          <label for="name">الاسم</label>
+          <input type="text" id="name" name="name" placeholder="اسمك الكامل" required>
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <label for="message">تفاصيل الطلب</label>
+          <textarea id="message" name="message" placeholder="صف ما تحتاجه..."></textarea>
+          <input type="hidden" id="serviceName" name="serviceName" value="">
+          <div class="popup-actions" style="margin-top:14px;">
+            <button type="submit" class="btn">إرسال الطلب</button>
+            <button type="button" class="btn alt" id="backBtn">الرجوع إلى التفاصيل</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-links">
+    <a href="about.html"><i class="fa-solid fa-user-shield"></i>من نحن</a>
+    <a href="testimonials.html"><i class="fa-solid fa-comments"></i>آراء العملاء</a>
+    <a href="contact.html"><i class="fa-solid fa-envelope"></i>تواصل معنا</a>
+  </div>
+
+  <footer>
+    <p>© 2025 AhmedCyber | جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script>
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarImg = document.getElementById('avatarImg');
+    avatarInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) return alert('اختر ملف صورة صالح.');
+      const reader = new FileReader();
+      reader.onload = () => { avatarImg.src = reader.result; };
+      reader.readAsDataURL(file);
+    });
+
+    const services = document.querySelectorAll('.service');
+    const popupOverlay = document.getElementById('popupOverlay');
+    const detailsView = document.getElementById('detailsView');
+    const contactView = document.getElementById('contactView');
+    const popupTitle = document.getElementById('popupTitle');
+    const popupDetails = document.getElementById('popupDetails');
+    const requestBtn = document.getElementById('requestBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const backBtn = document.getElementById('backBtn');
+    const serviceNameInput = document.getElementById('serviceName');
+
+    function openPopupFor(element) {
+      popupTitle.textContent = element.dataset.title;
+      popupDetails.textContent = element.dataset.details;
+      serviceNameInput.value = element.dataset.title;
+      detailsView.style.display = 'block';
+      contactView.style.display = 'none';
+      popupOverlay.style.display = 'flex';
+    }
+
+    services.forEach(s => s.addEventListener('click', () => openPopupFor(s)));
+
+    requestBtn.addEventListener('click', () => {
+      detailsView.style.display = 'none';
+      contactView.style.display = 'block';
+    });
+    backBtn.addEventListener('click', () => {
+      contactView.style.display = 'none';
+      detailsView.style.display = 'block';
+    });
+    closeBtn.addEventListener('click', () => popupOverlay.style.display = 'none');
+    popupOverlay.addEventListener('click', e => { if (e.target === popupOverlay) popupOverlay.style.display = 'none'; });
+  </script>
+</body>
+</html>
